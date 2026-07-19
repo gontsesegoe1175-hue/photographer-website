@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photographer | Capturing Unforgettable Moments</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+  body { line-height: 1.6; color: #333; background: #f9f9f9; }
+  nav { background: #000; color: #fff; padding: 15px; text-align: center; position: sticky; top: 0; z-index: 10; }
+  nav a { color: #fff; margin: 0 15px; text-decoration: none; font-weight: bold; }
+  .hero { text-align: center; padding: 80px 20px; background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb') center/cover; color: white; }
+  .hero h1 { font-size: 2.8rem; margin-bottom: 10px; text-shadow: 2px 2px 4px #000; }
+  .hero p { font-size: 1.2rem; font-style: italic; text-shadow: 1px 1px 3px #000; }
+  .btn { background: #000; color: #fff; padding: 12px 25px; border-radius: 25px; text-decoration: none; display: inline-block; margin-top: 20px; border: none; cursor: pointer; font-size: 1rem; }
+  .btn:hover { background: #333; }
+  .container { padding: 50px 20px; max-width: 1000px; margin: auto; text-align: center; }
+  .portfolio { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-top: 30px; }
+  .portfolio img { width: 100%; border-radius: 10px; transition: transform 0.3s; }
+  .portfolio img:hover { transform: scale(1.05); }
+  .about img { width: 180px; border-radius: 50%; margin-bottom: 15px; border: 4px solid #000; }
+  
+  /* Form Styles */
+  .form-box { max-width: 500px; margin: 30px auto; text-align: left; background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+  .form-group { margin-bottom: 15px; }
+  .form-group span { font-weight: bold; display: block; margin-bottom: 5px; }
+  input, textarea, select { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; }
+  footer { background: #000; color: #fff; text-align: center; padding: 20px; margin-top: 40px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#portfolio">Portfolio</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section class="hero" id="home">
+  <h1>Photographer</h1>
+  <p>Capturing your most unforgettable moments</p>
+  <a href="#contact" class="btn">Book a Session</a>
+</section>
+
+<section class="container about" id="about">
+  <h2>About Me</h2>
+  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d" alt="Photographer">
+  <p>Capturing life's most precious moments with creativity, passion, and timeless photography. 
+  We specialize in weddings, portraits, graduations, birthdays, family sessions, and special events, 
+  creating memories you'll treasure forever.</p>
+</section>
+
+<section class="container" id="portfolio">
+  <h2>Portfolio</h2>
+  <div class="portfolio">
+    <img src="https://images.unsplash.com/photo-1519741497674-611481863552" alt="Portrait">
+    <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e" alt="Fashion">
+    <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7" alt="Street">
+    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2" alt="Lifestyle">
+  </div>
+</section>
+
+<section class="container" id="contact">
+  <h2>Book a Session</h2>
+  <p>Fill the form below and we’ll get back to you within 24 hours!</p>
+  
+  <div class="form-box">
+    <div class="form-group">
+      <span>Full Name</span>
+      <input type="text" id="name" required>
+    </div>
+    <div class="form-group">
+      <span>Email</span>
+      <input type="email" id="email" required>
+    </div>
+    <div class="form-group">
+      <span>Cell Number</span>
+      <input type="tel" id="phone" required>
+    </div>
+    <div class="form-group">
+      <span>Session Type</span>
+      <select id="session">
+          <option>Wedding</option>
+          <option>Graduation</option>
+          <option>Portrait</option>
+          <option>Birthday</option>
+          <option>Family Session</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <span>Date</span>
+      <input type="date" id="date">
+    </div>
+    <div class="form-group">
+      <span>Time</span>
+      <input type="time" id="time">
+    </div>
+    <div class="form-group">
+      <span>Location</span>
+      <input type="text" id="location" placeholder="Venue or City">
+    </div>
+    <div class="form-group">
+      <span>Message</span>
+      <textarea id="message" rows="4"></textarea>
+    </div>
+    
+    <button id="submitBtn" class="btn">Submit Booking</button>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Photographer. All rights reserved.</p>
+</footer>
+
+<!-- EmailJS Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+emailjs.init("JSHyI2WTiHE4vVc49");
+
+// Wait for the page to load
+document.getElementById("submitBtn").addEventListener("click", function (e) {
+    e.preventDefault();
+
+    emailjs.send(
+        "service_q3nncpq",
+        "template_dym2zqf",
+        {
+            name: document.getElementById("name").value,
+            email: document.getElementById("email").value,
+            phone: document.getElementById("phone").value,
+            session: document.getElementById("session").value,
+            date: document.getElementById("date").value,
+            time: document.getElementById("time").value,
+            location: document.getElementById("location").value,
+            message: document.getElementById("message").value
+        }
+    )
+    .then(function () {
+        alert("📸 Your booking request has been sent successfully!");
+        document.querySelector(".form-box").reset();
+    })
+    .catch(function (error) {
+        alert("❌ Failed to send booking request.");
+        console.log(error);
+    });
+}); 
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+emailjs.init("JSHyI2WTiHE4vVc49");
+
+document.getElementById("submitBtn").addEventListener("click", function (e) {
+    e.preventDefault();
+
+    const formData = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        session: document.getElementById("session").value,
+        date: document.getElementById("date").value,
+        time: document.getElementById("time").value,
+        location: document.getElementById("location").value,
+        message: document.getElementById("message").value
+    }
+
+    // 1. Send to PHOTOGRAPHER
+    emailjs.send("service_q3nncpq", "template_dym2zqf", formData);
+
+    // 2. Send CONFIRMATION to CUSTOMER  <-- ADD THIS
+    emailjs.send("service_q3nncpq", "template_nio3gnx", formData)
+    
+    .then(function () {
+        alert("📸 Your booking request has been sent successfully! Check your email for confirmation.");
+        document.querySelector(".form-box").reset();
+    })
+    .catch(function (error) {
+        alert("❌ Failed to send booking request.");
+        console.log(error);
+    });
+}); 
+</script>
+</body>
+</html>
